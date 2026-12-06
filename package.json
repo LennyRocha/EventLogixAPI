@@ -1,0 +1,22 @@
+{
+  "name": "eventlogix-backend",
+  "version": "1.0.0",
+  "description": "```\r npm install express cors better-sqlite3\r npm install -D nodemon\r node seed.js\r nodemon server.js\r ```",
+  "main": "db.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
