@@ -39,6 +39,11 @@ function listar(tabla) {
     .map((r) => JSON.parse(r.datos));
 }
 
+// ---------- Health Check ----------
+app.get("/health", (req, res) => {
+  enviarOk(res, { status: "OK" });
+});
+
 // ---------- Lecturas ----------
 app.get("/api/eventos", (req, res) => {
   const conteo = {};
