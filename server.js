@@ -2,6 +2,11 @@ const express = require("express");
 const cors = require("cors");
 const db = require("./db");
 
+const hayDatos = db
+  .prepare("SELECT COUNT(*) AS n FROM eventos")
+  .get().n;
+if (!hayDatos) require("./seed");
+
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: "10mb" })); // fotos en base64
@@ -19,14 +24,12 @@ function enviarOk(res, data) {
   res.json(ApiResponse(true, data, null));
 }
 function enviarError(res, status, codigo, mensaje) {
-  res
-    .status(status)
-    .json(
-      ApiResponse(false, null, {
-        codigo: codigo,
-        mensaje: mensaje,
-      }),
-    );
+  res.status(status).json(
+    ApiResponse(false, null, {
+      codigo: codigo,
+      mensaje: mensaje,
+    }),
+  );
 }
 
 function listar(tabla) {
@@ -214,6 +217,7 @@ app.use((err, req, res, next) => {
   );
 });
 
-app.listen(3000, () =>
-  console.log("API en http://localhost:3000"),
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () =>
+  console.log("API en http://localhost:" + PORT),
 );
